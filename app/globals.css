@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens — toggle .dark on <html> or <body> to switch themes */
+:root {
+  --background: #ffffff;
+  --foreground: #0b2545;
+  --header-bg: #ffffff;
+  --header-border: #e5e7eb;
+  --nav-link: #0b2545;
+  --nav-link-hover: #f4a261;
+  --btn-border: #0b2545;
+  --btn-text: #0b2545;
+  --btn-bg: transparent;
+  --accent: #f4a261;
+  --hero-bg: #0b2545;
+  --hero-text: #ffffff;
+  --hero-subtext: #c4d0df;
+  --eyebrow: #f4a261;
+  --cta-bg: #f4a261;
+  --cta-text: #0b2545;
+  --stats-bg: #071c35;
+  --stats-value: #ffffff;
+  --stats-label: #c4d0df;
+  --card-bg: #f5f7fa;
+  --card-bg-accent: #fce9db;
+  --muted-text: #5b6b7c;
+}
+
+.dark {
+  --background: #0b2545;
+  --foreground: #ffffff;
+  --header-bg: #0b2545;
+  --header-border: rgba(255, 255, 255, 0.1);
+  --nav-link: #ffffff;
+  --nav-link-hover: #f4a261;
+  --btn-border: #ffffff;
+  --btn-text: #ffffff;
+  --btn-bg: transparent;
+  --hero-bg: #0b2545;
+  --hero-text: #ffffff;
+  --hero-subtext: #c4d0df;
+  --eyebrow: #f4a261;
+  --cta-bg: #f4a261;
+  --cta-text: #0b2545;
+  --stats-bg: #071c35;
+  --stats-value: #ffffff;
+  --stats-label: #c4d0df;
+  --card-bg: #f5f7fa;
+  --card-bg-accent: #fce9db;
+  --muted-text: #5b6b7c;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
