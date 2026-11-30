@@ -112,7 +112,9 @@ export default function ApplyPage() {
     hajj: "",
   });
   const [message, setMessage] = useState<string | null>(null);
-  const [trackingId, setTrackingId] = useState<string | null>(null);
+  const [submittedApps, setSubmittedApps] = useState<
+    { tracking_id: string; full_name: string }[] | null
+  >(null);
   const [loading, setLoading] = useState(false);
   const [travellers, setTravellers] = useState<Record<string, string>[]>([]);
   const [openIdx, setOpenIdx] = useState(0);
@@ -281,7 +283,11 @@ export default function ApplyPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        setTrackingId(data.trackingId);
+        const list =
+          Array.isArray(data.applications) && data.applications.length
+            ? data.applications
+            : [{ tracking_id: data.trackingId, full_name: "" }];
+        setSubmittedApps(list);
       } else {
         setMessage("Submission failed. Please try again.");
       }
@@ -1001,7 +1007,7 @@ export default function ApplyPage() {
       </div>
 
       {/* Success popup */}
-      {trackingId && (
+      {submittedApps && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-5">
           <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-xl">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
@@ -1020,24 +1026,41 @@ export default function ApplyPage() {
               </svg>
             </div>
             <h3 className="mt-5 text-xl font-bold text-[#0b2545]">
-              Application submitted!
+              {submittedApps.length > 1
+                ? `${submittedApps.length} applications submitted!`
+                : "Application submitted!"}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-[var(--muted-text)]">
-              Your application has been received. Save your tracking ID — you
-              can use it to check your application status anytime.
+              {submittedApps.length > 1
+                ? "Each traveller has their own Application ID. Save them all — each one tracks a separate application."
+                : "Your application has been received. Save your tracking ID — you can use it to check your application status anytime."}
             </p>
-            <p className="mt-4 rounded-lg bg-[var(--card-bg-accent)] px-4 py-3 font-mono text-[15px] font-bold tracking-wide text-[#0b2545]">
-              {trackingId}
-            </p>
+            <div className="mt-4 flex flex-col gap-2">
+              {submittedApps.map((a) => (
+                <div
+                  key={a.tracking_id}
+                  className="rounded-lg bg-[var(--card-bg-accent)] px-4 py-3"
+                >
+                  {a.full_name && (
+                    <p className="text-[11px] font-semibold text-[var(--muted-text)]">
+                      {a.full_name}
+                    </p>
+                  )}
+                  <p className="font-mono text-[15px] font-bold tracking-wide text-[#0b2545]">
+                    {a.tracking_id}
+                  </p>
+                </div>
+              ))}
+            </div>
             <div className="mt-6 flex gap-3">
               <a
-                href="/track"
+                href="/track-application"
                 className="flex h-11 flex-1 items-center justify-center rounded-lg bg-[var(--cta-bg)] px-4 text-[13px] font-semibold text-[var(--cta-text)] transition-opacity hover:opacity-90"
               >
                 Track application
               </a>
               <button
-                onClick={() => setTrackingId(null)}
+                onClick={() => setSubmittedApps(null)}
                 className="flex h-11 flex-1 items-center justify-center rounded-lg border border-gray-200 px-4 text-[13px] font-semibold text-[#0b2545] transition-colors hover:border-[#0b2545]"
               >
                 Close
