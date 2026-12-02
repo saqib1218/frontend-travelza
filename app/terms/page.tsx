@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "The terms and conditions for using Travelza's visa and travel consultancy services.",
+  path: "/terms",
+});
 
 const toc = [
   { id: "about-us", num: "01", label: "About Us" },

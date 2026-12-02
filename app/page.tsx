@@ -6,6 +6,9 @@ import HowItWorks from "@/components/HowItWorks";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import CtaSection from "@/components/CtaSection";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({ path: "/" });
 
 export default function HomePage() {
   return (

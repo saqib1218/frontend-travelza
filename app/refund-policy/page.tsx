@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Refund Policy",
+  description:
+    "When Travelza service fees are refundable and how to request a refund.",
+  path: "/refund-policy",
+});
 
 const toc = [
   { id: "service-fee", num: "01", label: "Our Service Fee" },

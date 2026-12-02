@@ -2,6 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import waMeUrl from "../../lib/whatsapp";
 import aboutImg from "@/app/images/about.svg";
+import { pageMetadata } from "../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "Travelza is a private visa and travel consultancy offering clear, personal guidance for UK, Saudi Arabia and Turkey applications.",
+  path: "/about",
+});
 
 const values = [
   {

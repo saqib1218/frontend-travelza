@@ -1,6 +1,14 @@
 import Link from "next/link";
 import ContactForm from "../../components/ContactForm";
 import waMeUrl from "../../lib/whatsapp";
+import { pageMetadata } from "../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Talk to the Travelza team about your UK, Saudi Arabia or Turkey travel plans. Send an enquiry or chat with us on WhatsApp.",
+  path: "/contact",
+});
 
 const answers = [
   {

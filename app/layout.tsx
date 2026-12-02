@@ -3,20 +3,23 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+} from "../lib/seo";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.travelza.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Travelza — Visa & Travel Consultancy",
-    template: "%s | Travelza",
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Personal visa consultancy for the UK, Saudi Arabia and Turkey. We prepare, check and submit your application — honest guidance, clear pricing, no false promises.",
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "visa consultancy",
     "UK visa",
@@ -28,17 +31,17 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    url: siteUrl,
-    siteName: "Travelza",
-    title: "Travelza — Visa & Travel Consultancy",
-    description:
-      "Personal visa consultancy for the UK, Saudi Arabia and Turkey. We prepare, check and submit your application.",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Travelza — Visa & Travel Consultancy",
-    description:
-      "Personal visa consultancy for the UK, Saudi Arabia and Turkey. We prepare, check and submit your application.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   robots: { index: true, follow: true },
 };
