@@ -76,11 +76,7 @@ export default function ApplyPage() {
     address: "",
     hajj: "",
   });
-  const [message, setMessage] = useState<string | null>(null);
-  const [submittedApps, setSubmittedApps] = useState<
-    { tracking_id: string; full_name: string }[] | null
-  >(null);
-  const [loading, setLoading] = useState(false);
+  const [showPaymentNotice, setShowPaymentNotice] = useState(false);
   const [travellers, setTravellers] = useState<Record<string, string>[]>([]);
   const [openIdx, setOpenIdx] = useState(0);
   const [agreed, setAgreed] = useState(false);
@@ -227,40 +223,9 @@ export default function ApplyPage() {
     setStep((s) => Math.max(0, s - 1));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
-    setMessage(null);
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/applications`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: travellers[0]
-            ? `${travellers[0].firstName} ${travellers[0].lastName}`.trim()
-            : `${form.firstName} ${form.lastName}`.trim(),
-          email: travellers[0]?.email || form.email,
-          phone: travellers[0]?.phone || form.phone,
-          destination: form.destination,
-          visaType: form.reason,
-          travellers,
-        }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const list =
-          Array.isArray(data.applications) && data.applications.length
-            ? data.applications
-            : [{ tracking_id: data.trackingId, full_name: "" }];
-        setSubmittedApps(list);
-      } else {
-        setMessage("Submission failed. Please try again.");
-      }
-    } catch {
-      setMessage("Unable to submit. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    setShowPaymentNotice(true);
   }
 
   return (
@@ -930,11 +895,6 @@ export default function ApplyPage() {
                   taken.
                 </p>
 
-                {message && (
-                  <p className="rounded-lg bg-red-50 px-4 py-3 text-[13px] font-medium text-red-600">
-                    {message}
-                  </p>
-                )}
               </div>
             )}
 
@@ -960,10 +920,10 @@ export default function ApplyPage() {
               ) : (
                 <button
                   type="submit"
-                  disabled={loading || !agreed}
+                  disabled={!agreed}
                   className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] px-8 text-[13px] font-semibold text-[var(--cta-text)] transition-opacity hover:opacity-90 disabled:opacity-50 sm:w-auto"
                 >
-                  {loading ? "Submitting..." : "Save and continue to payment"}
+                  Submit application
                 </button>
               )}
             </div>
@@ -971,61 +931,47 @@ export default function ApplyPage() {
         </div>
       </div>
 
-      {/* Success popup */}
-      {submittedApps && (
+      {/* Payment coming soon popup */}
+      {showPaymentNotice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-5">
           <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100">
               <svg
-                className="h-7 w-7 text-green-600"
+                className="h-7 w-7 text-amber-600"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                strokeWidth={2.5}
+                strokeWidth={2}
               >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M5 13l4 4L19 7"
+                  d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
                 />
               </svg>
             </div>
             <h3 className="mt-5 text-xl font-bold text-[#0b2545]">
-              {submittedApps.length > 1
-                ? `${submittedApps.length} applications submitted!`
-                : "Application submitted!"}
+              Applications temporarily unavailable
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-[var(--muted-text)]">
-              {submittedApps.length > 1
-                ? "Each traveller has their own Application ID. Save them all — each one tracks a separate application."
-                : "Your application has been received. Save your tracking ID — you can use it to check your application status anytime."}
+              We&apos;re currently setting up our payment method, so
+              applications can&apos;t be submitted online just yet. Your
+              application has <span className="font-semibold text-[#0b2545]">not been submitted</span> and
+              no payment has been taken.
             </p>
-            <div className="mt-4 flex flex-col gap-2">
-              {submittedApps.map((a) => (
-                <div
-                  key={a.tracking_id}
-                  className="rounded-lg bg-[var(--card-bg-accent)] px-4 py-3"
-                >
-                  {a.full_name && (
-                    <p className="text-[11px] font-semibold text-[var(--muted-text)]">
-                      {a.full_name}
-                    </p>
-                  )}
-                  <p className="font-mono text-[15px] font-bold tracking-wide text-[#0b2545]">
-                    {a.tracking_id}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted-text)]">
+              Please check back soon — we&apos;ll be up and running shortly.
+              Sorry for the inconvenience.
+            </p>
             <div className="mt-6 flex gap-3">
               <a
-                href="/track-application"
+                href="/contact"
                 className="flex h-11 flex-1 items-center justify-center rounded-lg bg-[var(--cta-bg)] px-4 text-[13px] font-semibold text-[var(--cta-text)] transition-opacity hover:opacity-90"
               >
-                Track application
+                Contact us
               </a>
               <button
-                onClick={() => setSubmittedApps(null)}
+                onClick={() => setShowPaymentNotice(false)}
                 className="flex h-11 flex-1 items-center justify-center rounded-lg border border-gray-200 px-4 text-[13px] font-semibold text-[#0b2545] transition-colors hover:border-[#0b2545]"
               >
                 Close
