@@ -164,7 +164,7 @@ export default function ContactForm() {
         <p className="mt-3 text-[11px] text-[var(--muted-text)]">
           By sending this enquiry, you agree that Travelza may use your details
           to respond. Read our{" "}
-          <Link href="/terms" className="underline">
+          <Link href="/privacy-policy" className="underline">
             Privacy Policy
           </Link>
           .

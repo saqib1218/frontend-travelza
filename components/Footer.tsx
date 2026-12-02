@@ -5,6 +5,7 @@ import waMeUrl from "../lib/whatsapp";
 
 const services = [
   { href: "/terms", label: "Terms & Conditions" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/refund-policy", label: "Refund Policy" },
   { href: "/track-application", label: "Track Application" },
   { href: "/contact", label: "Book a consultation" },
@@ -122,7 +123,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Travelza. All rights reserved.
           </p>
           <div className="flex items-center gap-3 text-[11px] text-[var(--muted-text)]">
-            <Link href="/terms" className="transition-colors hover:text-[var(--accent)]">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[var(--accent)]">
               Privacy Policy
             </Link>
             <span aria-hidden="true">&middot;</span>

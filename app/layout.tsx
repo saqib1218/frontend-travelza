@@ -9,6 +9,7 @@ import {
   OG_IMAGE,
   SITE_NAME,
   SITE_URL,
+  structuredData,
 } from "../lib/seo";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -43,7 +44,6 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE],
   },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -52,6 +52,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} flex min-h-screen flex-col`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

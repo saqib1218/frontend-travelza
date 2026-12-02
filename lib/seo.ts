@@ -19,6 +19,35 @@ export const OG_IMAGE = {
   alt: "Travelza | Visa & Travel Consultancy for UK, Saudi Arabia and Turkey",
 };
 
+export const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/apple-icon`,
+      image: OG_IMAGE.url,
+      description: DEFAULT_DESCRIPTION,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        url: `${SITE_URL}/contact`,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
 export function pageMetadata({
   title,
   description = DEFAULT_DESCRIPTION,
