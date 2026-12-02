@@ -3,7 +3,7 @@ import Services from "@/components/Services";
 import Compare from "@/components/Compare";
 import StatsBanner from "@/components/StatsBanner";
 import HowItWorks from "@/components/HowItWorks";
-import Testimonials from "@/components/Testimonials";
+// import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import CtaSection from "@/components/CtaSection";
 import { pageMetadata } from "../lib/seo";
@@ -18,7 +18,7 @@ export default function HomePage() {
       <Compare />
       <StatsBanner />
       <HowItWorks />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <Faq />
       <CtaSection />
     </div>

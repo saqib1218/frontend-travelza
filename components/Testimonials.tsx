@@ -1,3 +1,6 @@
+/*
+// Reviews/testimonials section — temporarily disabled (no real reviews yet).
+// To re-enable: remove this block comment and uncomment the import/usage in app/page.tsx.
 const stars = (
   <span aria-hidden="true" className="text-[14px] tracking-[0.15em] text-[var(--accent)]">
     &#9733;&#9733;&#9733;&#9733;&#9733;
