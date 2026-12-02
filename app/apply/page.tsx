@@ -1,47 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import countries from "../../lib/countries";
 
 const destinations = [
   { value: "Turkey", label: "Turkey", flag: "\u{1F1F9}\u{1F1F7}" },
   { value: "Saudi Arabia", label: "Saudi Arabia", flag: "\u{1F1F8}\u{1F1E6}" },
   { value: "United Kingdom", label: "United Kingdom", flag: "\u{1F1EC}\u{1F1E7}" },
-];
-
-const countries: [string, string][] = [
-  ["Afghanistan", "\u{1F1E6}\u{1F1EB}"], ["Albania", "\u{1F1E6}\u{1F1F1}"], ["Algeria", "\u{1F1E9}\u{1F1FF}"], ["Andorra", "\u{1F1E6}\u{1F1E9}"],
-  ["Angola", "\u{1F1E6}\u{1F1F4}"], ["Argentina", "\u{1F1E6}\u{1F1F7}"], ["Armenia", "\u{1F1E6}\u{1F1F2}"], ["Australia", "\u{1F1E6}\u{1F1FA}"],
-  ["Austria", "\u{1F1E6}\u{1F1F9}"], ["Azerbaijan", "\u{1F1E6}\u{1F1FF}"], ["Bahamas", "\u{1F1E7}\u{1F1F8}"], ["Bahrain", "\u{1F1E7}\u{1F1ED}"],
-  ["Bangladesh", "\u{1F1E7}\u{1F1E9}"], ["Barbados", "\u{1F1E7}\u{1F1E7}"], ["Belarus", "\u{1F1E7}\u{1F1FE}"], ["Belgium", "\u{1F1E7}\u{1F1EA}"],
-  ["Belize", "\u{1F1E7}\u{1F1FF}"], ["Bolivia", "\u{1F1E7}\u{1F1F4}"], ["Bosnia and Herzegovina", "\u{1F1E7}\u{1F1E6}"], ["Botswana", "\u{1F1E7}\u{1F1FC}"],
-  ["Brazil", "\u{1F1E7}\u{1F1F7}"], ["Brunei", "\u{1F1E7}\u{1F1F3}"], ["Bulgaria", "\u{1F1E7}\u{1F1EC}"], ["Cambodia", "\u{1F1F0}\u{1F1ED}"],
-  ["Cameroon", "\u{1F1E8}\u{1F1F2}"], ["Canada", "\u{1F1E8}\u{1F1E6}"], ["Chile", "\u{1F1E8}\u{1F1F1}"], ["China", "\u{1F1E8}\u{1F1F3}"],
-  ["Colombia", "\u{1F1E8}\u{1F1F4}"], ["Costa Rica", "\u{1F1E8}\u{1F1F7}"], ["Croatia", "\u{1F1ED}\u{1F1F7}"], ["Cuba", "\u{1F1E8}\u{1F1FA}"],
-  ["Cyprus", "\u{1F1E8}\u{1F1FE}"], ["Czech Republic", "\u{1F1E8}\u{1F1FF}"], ["Denmark", "\u{1F1E9}\u{1F1F0}"], ["Dominican Republic", "\u{1F1E9}\u{1F1F4}"],
-  ["Ecuador", "\u{1F1EA}\u{1F1E8}"], ["Egypt", "\u{1F1EA}\u{1F1EC}"], ["El Salvador", "\u{1F1F8}\u{1F1FB}"], ["Estonia", "\u{1F1EA}\u{1F1EA}"],
-  ["Ethiopia", "\u{1F1EA}\u{1F1F9}"], ["Fiji", "\u{1F1EB}\u{1F1EF}"], ["Finland", "\u{1F1EB}\u{1F1EE}"], ["France", "\u{1F1EB}\u{1F1F7}"],
-  ["Georgia", "\u{1F1EC}\u{1F1EA}"], ["Germany", "\u{1F1E9}\u{1F1EA}"], ["Ghana", "\u{1F1EC}\u{1F1ED}"], ["Greece", "\u{1F1EC}\u{1F1F7}"],
-  ["Guatemala", "\u{1F1EC}\u{1F1F9}"], ["Honduras", "\u{1F1ED}\u{1F1F3}"], ["Hong Kong", "\u{1F1ED}\u{1F1F0}"], ["Hungary", "\u{1F1ED}\u{1F1FA}"],
-  ["Iceland", "\u{1F1EE}\u{1F1F8}"], ["India", "\u{1F1EE}\u{1F1F3}"], ["Indonesia", "\u{1F1EE}\u{1F1E9}"], ["Iran", "\u{1F1EE}\u{1F1F7}"],
-  ["Iraq", "\u{1F1EE}\u{1F1F6}"], ["Ireland", "\u{1F1EE}\u{1F1EA}"], ["Israel", "\u{1F1EE}\u{1F1F1}"], ["Italy", "\u{1F1EE}\u{1F1F9}"],
-  ["Jamaica", "\u{1F1EF}\u{1F1F2}"], ["Japan", "\u{1F1EF}\u{1F1F5}"], ["Jordan", "\u{1F1EF}\u{1F1F4}"], ["Kazakhstan", "\u{1F1F0}\u{1F1FF}"],
-  ["Kenya", "\u{1F1F0}\u{1F1EA}"], ["Kuwait", "\u{1F1F0}\u{1F1FC}"], ["Kyrgyzstan", "\u{1F1F0}\u{1F1EC}"], ["Latvia", "\u{1F1F1}\u{1F1FB}"],
-  ["Lebanon", "\u{1F1F1}\u{1F1E7}"], ["Libya", "\u{1F1F1}\u{1F1FE}"], ["Lithuania", "\u{1F1F1}\u{1F1F9}"], ["Luxembourg", "\u{1F1F1}\u{1F1FA}"],
-  ["Malaysia", "\u{1F1F2}\u{1F1FE}"], ["Maldives", "\u{1F1F2}\u{1F1FB}"], ["Malta", "\u{1F1F2}\u{1F1F9}"], ["Mauritius", "\u{1F1F2}\u{1F1FA}"],
-  ["Mexico", "\u{1F1F2}\u{1F1FD}"], ["Moldova", "\u{1F1F2}\u{1F1E9}"], ["Monaco", "\u{1F1F2}\u{1F1E8}"], ["Mongolia", "\u{1F1F2}\u{1F1F3}"],
-  ["Morocco", "\u{1F1F2}\u{1F1E6}"], ["Myanmar", "\u{1F1F2}\u{1F1F2}"], ["Nepal", "\u{1F1F3}\u{1F1F5}"], ["Netherlands", "\u{1F1F3}\u{1F1F1}"],
-  ["New Zealand", "\u{1F1F3}\u{1F1FF}"], ["Nigeria", "\u{1F1F3}\u{1F1EC}"], ["North Macedonia", "\u{1F1F2}\u{1F1F0}"], ["Norway", "\u{1F1F3}\u{1F1F4}"],
-  ["Oman", "\u{1F1F4}\u{1F1F2}"], ["Pakistan", "\u{1F1F5}\u{1F1F0}"], ["Panama", "\u{1F1F5}\u{1F1E6}"], ["Paraguay", "\u{1F1F5}\u{1F1FE}"],
-  ["Peru", "\u{1F1F5}\u{1F1EA}"], ["Philippines", "\u{1F1F5}\u{1F1ED}"], ["Poland", "\u{1F1F5}\u{1F1F1}"], ["Portugal", "\u{1F1F5}\u{1F1F9}"],
-  ["Qatar", "\u{1F1F6}\u{1F1E6}"], ["Romania", "\u{1F1F7}\u{1F1F4}"], ["Russia", "\u{1F1F7}\u{1F1FA}"], ["Saudi Arabia", "\u{1F1F8}\u{1F1E6}"],
-  ["Senegal", "\u{1F1F8}\u{1F1F3}"], ["Serbia", "\u{1F1F7}\u{1F1F8}"], ["Singapore", "\u{1F1F8}\u{1F1EC}"], ["Slovakia", "\u{1F1F8}\u{1F1F0}"],
-  ["Slovenia", "\u{1F1F8}\u{1F1EE}"], ["South Africa", "\u{1F1FF}\u{1F1E6}"], ["South Korea", "\u{1F1F0}\u{1F1F7}"], ["Spain", "\u{1F1EA}\u{1F1F8}"],
-  ["Sri Lanka", "\u{1F1F1}\u{1F1F0}"], ["Sudan", "\u{1F1F8}\u{1F1E9}"], ["Sweden", "\u{1F1F8}\u{1F1EA}"], ["Switzerland", "\u{1F1E8}\u{1F1ED}"],
-  ["Syria", "\u{1F1F8}\u{1F1FE}"], ["Taiwan", "\u{1F1F9}\u{1F1FC}"], ["Tanzania", "\u{1F1F9}\u{1F1FF}"], ["Thailand", "\u{1F1F9}\u{1F1ED}"],
-  ["Tunisia", "\u{1F1F9}\u{1F1F3}"], ["Turkey", "\u{1F1F9}\u{1F1F7}"], ["Uganda", "\u{1F1FA}\u{1F1EC}"], ["Ukraine", "\u{1F1FA}\u{1F1E6}"],
-  ["United Arab Emirates", "\u{1F1E6}\u{1F1EA}"], ["United Kingdom", "\u{1F1EC}\u{1F1E7}"], ["United States", "\u{1F1FA}\u{1F1F8}"], ["Uruguay", "\u{1F1FA}\u{1F1FE}"],
-  ["Uzbekistan", "\u{1F1FA}\u{1F1FF}"], ["Venezuela", "\u{1F1FB}\u{1F1EA}"], ["Vietnam", "\u{1F1FB}\u{1F1F3}"], ["Yemen", "\u{1F1FE}\u{1F1EA}"],
-  ["Zambia", "\u{1F1FF}\u{1F1F2}"], ["Zimbabwe", "\u{1F1FF}\u{1F1FC}"],
 ];
 
 const reasons = [

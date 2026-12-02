@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import hero from "@/app/images/hero.svg";
+import countries from "../lib/countries";
 
 const stats = [
-  { value: "2,000+", label: "Applications prepared" },
-  { value: "8+ years", label: "Experience" },
+  { value: "Expert", label: "Visa Assistance" },
+  { value: "Direct", label: "Status Tracking" },
   { value: "24/7", label: "Support" },
   { value: "4.9 / 5", label: "Google rating" },
 ];
@@ -56,9 +58,11 @@ export default function Hero() {
                 </span>
                 <select className="w-full appearance-none rounded-lg border border-slate-200 bg-white px-3.5 py-3 pr-8 text-[13px] font-medium text-[#0b2545] outline-none focus:border-[#f4a261] bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M1%201l4%204%204-4%22%20stroke%3D%22%230B2545%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[right_12px_center] bg-no-repeat">
                   <option>Select country</option>
-                  <option>Pakistan</option>
-                  <option>India</option>
-                  <option>UAE</option>
+                  {countries.map(([name, flag]) => (
+                    <option key={name} value={name}>
+                      {flag} {name}
+                    </option>
+                  ))}
                 </select>
               </label>
               <label className="block min-w-0">
@@ -69,16 +73,15 @@ export default function Hero() {
                   <option>Tourism</option>
                   <option>Business</option>
                   <option>Family visit</option>
-                  <option>Study</option>
                 </select>
               </label>
-              <button
-                type="button"
+              <Link
+                href="/apply"
                 className="inline-flex h-[46px] items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] px-6 text-[13px] font-semibold text-[var(--cta-text)] transition-opacity hover:opacity-90"
               >
                 Check What I Need
                 <span aria-hidden="true">&rarr;</span>
-              </button>
+              </Link>
             </div>
           </div>
         </div>

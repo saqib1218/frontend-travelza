@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import logo from "@/app/images/tlogo.svg";
+import waMeUrl from "../lib/whatsapp";
 
 const services = [
   { href: "/terms", label: "Terms & Conditions" },
@@ -80,7 +81,7 @@ export default function Footer() {
             <ul className="mt-4 flex flex-col gap-3">
               <li>
                 <a
-                  href="https://wa.me/"
+                  href={waMeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-text)] transition-colors hover:text-[var(--accent)]"

@@ -1,6 +1,6 @@
 const items = [
-  { value: "2,000+", label: "Clients supported" },
-  { value: "8+", label: "Years of experience" },
+  { value: "Expert", label: "Visa Assistance" },
+  { value: "Direct", label: "Status Tracking" },
   { value: "4.9/5", label: "Google review rating" },
 ];
 

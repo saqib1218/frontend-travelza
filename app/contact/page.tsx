@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ContactForm from "../../components/ContactForm";
+import waMeUrl from "../../lib/whatsapp";
 
 const answers = [
   {
@@ -7,8 +8,8 @@ const answers = [
     a: "Your name, a brief outline of your question and how you'd like us to contact you. Existing clients can add their Travelza reference.",
   },
   {
-    q: "Can I speak in Urdu?",
-    a: "Yes. Our team offers support in Urdu and English, so you can ask questions in the language you're most comfortable with.",
+    q: "Can I track my application status?",
+    a: "Yes. Our website has a tracking option — just enter your tracking ID on the Track Application page to see your current status anytime.",
   },
   {
     q: "Is Travelza a government agency?",
@@ -75,7 +76,7 @@ export default function ContactPage() {
                 Speak with our team on WhatsApp, in Urdu or English.
               </p>
               <a
-                href="https://wa.me/"
+                href={waMeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] px-6 text-[13px] font-semibold text-[var(--cta-text)] transition-opacity hover:opacity-90"

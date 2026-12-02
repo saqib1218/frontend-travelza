@@ -6,14 +6,14 @@ const services = [
     title: "Application consultancy",
     subtitle: "Personal support, from start to submission",
     desc: "Planning tourism, a family visit or a business trip? We prepare, check and submit your application with care.",
-    link: { href: "/consultancy", label: "Explore Consultancy" },
+    link: { href: "/apply", label: "Explore Consultancy" },
   },
   {
     num: "02",
     title: "Document review",
     subtitle: "A careful check before you apply",
     desc: "We review your forms and supporting documents for completeness and consistency, and explain any gaps.",
-    link: { href: "/document-review", label: "Explore Document Review" },
+    link: { href: "/apply", label: "Explore Document Review" },
   },
 ];
 

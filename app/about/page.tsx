@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import waMeUrl from "../../lib/whatsapp";
 import aboutImg from "@/app/images/about.svg";
 
 const values = [
@@ -246,7 +247,7 @@ export default function AboutPage() {
               </span>
             </Link>
             <a
-              href="https://wa.me/"
+              href={waMeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/40 px-6 text-[13px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10 sm:w-auto"
